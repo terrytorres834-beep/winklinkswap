@@ -1,0 +1,1297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="5nye3fjF0qQWNAFQOLcxRb1CSVtcckHtXJugOmyFeDg" /> 
+  <meta name="yandex-verification" content="1087fdc04cda29f3" />
+  <meta name="msvalidate.01" content="5029648F069C4628C93391ADD741AE92" />
+
+  <!-- ═══ BEAUTIFUL SVG FAVICON ═══ -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='wg1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%231D9EF5'/%3E%3Cstop offset='100%25' stop-color='%2300D4FF'/%3E%3C/linearGradient%3E%3ClinearGradient id='wg2' x1='100%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2300D4FF'/%3E%3Cstop offset='100%25' stop-color='%231D9EF5'/%3E%3C/linearGradient%3E%3Cfilter id='glow'%3E%3CfeGaussianBlur stdDeviation='1.5' result='b'/%3E%3CfeMerge%3E%3CfeMergeNode in='b'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Crect width='64' height='64' rx='12' fill='%23020C18'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='url(%23wg1)' stroke-width='2.5' filter='url(%23glow)'/%3E%3Cpath d='M22 26 L27 38 L32 28 L37 38 L42 26' stroke='url(%23wg1)' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none' filter='url(%23glow)'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%2300D4FF' filter='url(%23glow)'/%3E%3C/svg%3E" />
+
+  <!-- SEO -->
+  <title>WINkLink Swap — Oracle-Powered DEX & Token Swap on TRON</title>
+  <meta name="description" content="WINkLink Swap is the premier oracle-powered decentralized exchange on TRON. Swap WIN, TRX, USDT and 50+ tokens with real-time oracle pricing. Maximum security, minimum fees, instant settlement." />
+  <meta name="keywords" content="WINkLink, WINkLink Swap, WIN token, WINkLink DEX, TRON DEX, WIN swap, WINkLink TRON, oracle DEX TRON, TRC20 swap, WIN TRX swap, WINkLink oracle, TRON DeFi, WIN token swap, WINkLink protocol" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://winklinkswap.vercel.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://winklinkswap.vercel.app/" />
+  <meta property="og:title" content="WINkLink Swap — Oracle-Powered DEX on TRON" />
+  <meta property="og:description" content="Swap WIN and 50+ tokens with oracle-grade pricing on TRON. The fastest and most secure DEX powered by WINkLink." />
+  <meta property="og:site_name" content="WINkLink Swap" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@WINkLink_Org" />
+  <meta name="twitter:title" content="WINkLink Swap — Oracle-Powered DEX on TRON" />
+  <meta name="twitter:description" content="Swap 50+ tokens with oracle-powered pricing on TRON. Powered by WINkLink." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "WINkLink Swap",
+    "url": "https://winklinkswap.vercel.app/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web Browser",
+    "description": "WINkLink Swap is an oracle-powered decentralized exchange built on TRON, enabling fast and secure token swaps with real-time price feeds from the WINkLink oracle network.",
+    "creator": { "@type": "Organization", "name": "WINkLink", "url": "https://winklinkswap.vercel.app" }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:    #1D9EF5;
+      --blue2:   #0F6EBB;
+      --blue3:   #073D6E;
+      --cyan:    #00D4FF;
+      --cyan2:   #00A8CC;
+      --gold:    #F5A623;
+      --gold2:   #C07D0F;
+      --bg:      #020C18;
+      --bg2:     #03101F;
+      --surface: #051626;
+      --surf2:   #071C30;
+      --border:  rgba(29,158,245,0.16);
+      --border2: rgba(29,158,245,0.35);
+      --text:    #E8F4FF;
+      --dim:     #3D6080;
+      --green:   #34D399;
+      --red:     #F87171;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Oxanium', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── GRID BACKGROUND ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(90deg, rgba(29,158,245,0.04) 1px, transparent 1px),
+        linear-gradient(rgba(29,158,245,0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background:
+        linear-gradient(135deg, transparent 40%, rgba(29,158,245,0.025) 50%, transparent 60%),
+        linear-gradient(45deg, transparent 40%, rgba(0,212,255,0.02) 50%, transparent 60%);
+      background-size: 120px 120px;
+      pointer-events: none;
+    }
+
+    /* ── GLOW BLOBS ── */
+    .gblob { position: fixed; border-radius: 50%; filter: blur(160px); pointer-events: none; z-index: 0; }
+    .gb1 { width: 800px; height: 500px; background: rgba(29,158,245,0.10); top: -100px; left: -200px; animation: gbA 20s ease-in-out infinite; }
+    .gb2 { width: 600px; height: 600px; background: rgba(0,212,255,0.07); bottom: 0; right: -150px; animation: gbA 26s ease-in-out infinite reverse; }
+    .gb3 { width: 400px; height: 400px; background: rgba(245,166,35,0.04); top: 50%; left: 50%; animation: gbA 16s ease-in-out infinite 4s; }
+    @keyframes gbA { 0%,100%{transform:translate(0,0)}  50%{transform:translate(60px,40px)} }
+
+    /* ── CANVAS ── */
+    #canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.6; }
+
+    /* ══ NAV ══ */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      height: 66px;
+      background: rgba(2,12,24,0.88);
+      backdrop-filter: blur(28px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center;
+      padding: 0 40px;
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none; margin-right: 40px; flex-shrink: 0;
+    }
+    .logo-mark {
+      width: 42px; height: 42px; flex-shrink: 0;
+      filter: drop-shadow(0 0 10px rgba(29,158,245,0.7));
+      transition: filter 0.3s;
+    }
+    .nav-logo:hover .logo-mark { filter: drop-shadow(0 0 18px rgba(0,212,255,0.8)) drop-shadow(0 0 32px rgba(29,158,245,0.5)); }
+
+    .logo-text-wrap { display: flex; flex-direction: column; }
+    .logo-name {
+      font-family: 'Oxanium', sans-serif;
+      font-size: 1.45rem; font-weight: 800; letter-spacing: 2px;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      line-height: 1;
+    }
+    .logo-tagline {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.52rem; color: var(--dim); letter-spacing: 2.5px;
+      text-transform: uppercase; margin-top: 2px;
+    }
+
+    .nav-links { display: flex; flex: 1; }
+    .nav-a {
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 1px;
+      color: var(--dim); text-decoration: none;
+      padding: 0 18px; height: 66px;
+      display: flex; align-items: center;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s; text-transform: uppercase;
+    }
+    .nav-a:hover, .nav-a.active { color: var(--blue); border-bottom-color: var(--blue); }
+
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+
+    .status-chip {
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(29,158,245,0.08); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 4px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.65rem; color: var(--blue); letter-spacing: 1px;
+    }
+    .sdot { width: 5px; height: 5px; background: var(--green); border-radius: 50%; animation: blink 1.8s infinite; }
+    @keyframes blink { 0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(52,211,153,0.6)} 50%{opacity:0.3;box-shadow:0 0 0 4px rgba(52,211,153,0)} }
+
+    /* ══ BUTTONS ══ */
+    .btn {
+      font-family: 'Oxanium', sans-serif;
+      font-weight: 700; font-size: 0.8rem;
+      letter-spacing: 1px; text-transform: uppercase;
+      border: none; cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex; align-items: center; gap: 8px;
+      position: relative; overflow: hidden;
+    }
+    .btn::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+      transform: translateX(-100%); transition: transform 0.45s;
+    }
+    .btn:hover::before { transform: translateX(100%); }
+    .btn:active { transform: scale(0.975); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--blue2));
+      color: #fff; padding: 11px 24px; border-radius: 6px;
+      box-shadow: 0 0 24px rgba(29,158,245,0.35), inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+    .btn-primary:hover { box-shadow: 0 0 40px rgba(29,158,245,0.55), inset 0 1px 0 rgba(255,255,255,0.1); transform: translateY(-1px); }
+
+    .btn-cyan {
+      background: linear-gradient(135deg, var(--cyan), var(--cyan2));
+      color: #000; padding: 11px 24px; border-radius: 6px;
+      box-shadow: 0 0 24px rgba(0,212,255,0.35), inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+    .btn-cyan:hover { box-shadow: 0 0 40px rgba(0,212,255,0.55); transform: translateY(-1px); }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border2);
+      color: var(--blue); padding: 10px 22px; border-radius: 6px;
+    }
+    .btn-outline:hover { border-color: var(--blue); background: rgba(29,158,245,0.06); box-shadow: 0 0 16px rgba(29,158,245,0.2); }
+
+    .btn-ghost {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text); padding: 10px 18px; border-radius: 6px;
+    }
+    .btn-ghost:hover { border-color: var(--border2); }
+
+    .btn-lg { padding: 14px 36px; font-size: 0.88rem; border-radius: 8px; }
+
+    /* ══ HERO ══ */
+    .hero {
+      position: relative; z-index: 1;
+      padding: 100px 48px 80px;
+      max-width: 1320px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 520px;
+      gap: 60px; align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(29,158,245,0.08); border: 1px solid var(--border);
+      color: var(--blue); padding: 5px 14px; border-radius: 4px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.68rem; letter-spacing: 1.5px; text-transform: uppercase;
+      margin-bottom: 28px; animation: fadeUp 0.8s ease both;
+    }
+    .eyebrow-dot { width: 4px; height: 4px; background: var(--cyan); border-radius: 50%; }
+
+    .hero h1 {
+      font-size: clamp(3rem, 5.5vw, 5.5rem);
+      font-weight: 800; line-height: 1.05;
+      letter-spacing: -1px; margin-bottom: 24px;
+      animation: fadeUp 0.8s 0.08s ease both;
+    }
+    .h1-rails {
+      display: block; color: var(--text);
+    }
+    .h1-x {
+      display: block;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-shadow: none;
+    }
+    .h1-sub {
+      display: block; font-size: 0.48em;
+      font-weight: 400; letter-spacing: 3px;
+      color: var(--dim); text-transform: uppercase;
+      -webkit-text-fill-color: var(--dim);
+      margin-top: 8px;
+    }
+
+    .hero-desc {
+      color: var(--dim); font-size: 1rem; line-height: 1.9;
+      max-width: 520px; margin-bottom: 44px; font-weight: 400;
+      animation: fadeUp 0.8s 0.16s ease both;
+    }
+    .hero-desc strong { color: var(--text); font-weight: 600; }
+
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; animation: fadeUp 0.8s 0.22s ease both; }
+
+    .hero-chips {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px;
+      animation: fadeUp 0.8s 0.28s ease both;
+    }
+    .chain-chip {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 5px 12px; border-radius: 4px;
+      font-family: 'Fira Code', monospace; font-size: 0.65rem;
+      color: var(--dim); letter-spacing: 0.5px; transition: all 0.2s;
+    }
+    .chain-chip:hover { border-color: var(--border2); color: var(--text); }
+    .cc-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+    /* ── SWAP WIDGET ── */
+    .bridge-widget {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
+      position: relative;
+      animation: fadeUp 0.8s 0.1s ease both;
+      box-shadow: 0 40px 100px rgba(29,158,245,0.10), 0 0 0 1px var(--border);
+    }
+    .bridge-widget::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan), var(--gold), var(--blue));
+      background-size: 200% auto;
+      animation: borderFlow 3s linear infinite;
+    }
+    @keyframes borderFlow { to { background-position: 200% center; } }
+
+    .bw-header {
+      padding: 18px 22px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .bw-title { font-weight: 700; font-size: 0.92rem; letter-spacing: 1px; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+    .bw-badge { font-family: 'Fira Code', monospace; font-size: 0.58rem; background: rgba(29,158,245,0.15); border: 1px solid var(--border); color: var(--blue); padding: 3px 8px; border-radius: 3px; letter-spacing: 1px; }
+    .bw-icons { display: flex; gap: 6px; }
+    .bwi { width: 30px; height: 30px; background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.8rem; color: var(--dim); transition: all 0.2s; }
+    .bwi:hover { border-color: var(--border2); color: var(--blue); }
+
+    .bw-body { padding: 20px 22px; }
+
+    /* CHAIN SELECT BLOCK */
+    .chain-block {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 14px 16px; margin-bottom: 4px;
+      transition: border-color 0.2s;
+    }
+    .chain-block:focus-within { border-color: var(--border2); }
+    .cb-top { display: flex; justify-content: space-between; margin-bottom: 10px; }
+    .cb-label { font-family: 'Fira Code', monospace; font-size: 0.6rem; letter-spacing: 1.5px; color: var(--dim); text-transform: uppercase; }
+    .cb-bal { font-family: 'Fira Code', monospace; font-size: 0.6rem; color: var(--dim); }
+    .cb-bal span { color: var(--blue); cursor: pointer; }
+    .cb-main { display: flex; align-items: center; gap: 12px; }
+    .cb-amount {
+      flex: 1; background: none; border: none; outline: none;
+      font-family: 'Oxanium', sans-serif; font-size: 1.8rem;
+      font-weight: 700; color: var(--text); letter-spacing: -0.5px;
+    }
+    .cb-amount::placeholder { color: #0d2640; }
+    .cb-usd { font-family: 'Fira Code', monospace; font-size: 0.62rem; color: var(--dim); margin-top: 4px; }
+
+    .chain-sel {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--surf2); border: 1px solid var(--border2);
+      border-radius: 8px; padding: 8px 12px;
+      cursor: pointer; transition: all 0.2s; white-space: nowrap;
+      font-family: 'Oxanium', sans-serif; font-size: 0.82rem;
+      font-weight: 700; color: var(--text);
+    }
+    .chain-sel:hover { border-color: var(--blue); background: rgba(29,158,245,0.08); }
+    .chain-icon { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; flex-shrink: 0; }
+
+    /* ARROW */
+    .bridge-arrow {
+      display: flex; align-items: center; justify-content: center;
+      gap: 12px; margin: 4px 0; position: relative;
+    }
+    .arrow-rail {
+      flex: 1; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--blue));
+    }
+    .arrow-rail.right { background: linear-gradient(90deg, var(--cyan), transparent); }
+    .arrow-btn {
+      width: 38px; height: 38px; background: var(--bg2);
+      border: 1px solid var(--border2); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--blue); font-size: 1rem;
+      transition: all 0.25s; flex-shrink: 0;
+    }
+    .arrow-btn:hover { background: rgba(29,158,245,0.1); transform: rotate(180deg); border-color: var(--blue); }
+
+    /* ROUTE INFO */
+    .route-info {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px 16px; margin: 14px 0;
+    }
+    .ri-row { display: flex; justify-content: space-between; padding: 4px 0; }
+    .ri-key { font-family: 'Fira Code', monospace; font-size: 0.6rem; color: var(--dim); letter-spacing: 1px; }
+    .ri-val { font-family: 'Fira Code', monospace; font-size: 0.62rem; font-weight: 600; }
+    .ri-val.ok { color: var(--green); }
+    .ri-val.vio { color: var(--blue); }
+
+    .bridge-btn-full {
+      width: 100%; padding: 16px;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #fff; border: none; cursor: pointer;
+      font-family: 'Oxanium', sans-serif;
+      font-size: 0.85rem; font-weight: 800; letter-spacing: 2px;
+      text-transform: uppercase; border-radius: 8px; margin-top: 8px;
+      transition: all 0.2s; position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      box-shadow: 0 0 24px rgba(29,158,245,0.3);
+    }
+    .bridge-btn-full::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+      transform: translateX(-100%); transition: transform 0.5s;
+    }
+    .bridge-btn-full::before:hover { transform: translateX(100%); }
+    .bridge-btn-full:hover { box-shadow: 0 0 48px rgba(29,158,245,0.5); transform: translateY(-1px); }
+
+    /* ══ METRICS ══ */
+    .metrics-band {
+      position: relative; z-index: 1;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr);
+    }
+    .mc { padding: 26px 28px; border-right: 1px solid var(--border); transition: background 0.2s; }
+    .mc:last-child { border-right: none; }
+    .mc:hover { background: rgba(29,158,245,0.04); }
+    .mc-val { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; }
+    .mc-val.v { background: linear-gradient(135deg, var(--blue), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .mc-key { font-family: 'Fira Code', monospace; font-size: 0.6rem; letter-spacing: 1.5px; color: var(--dim); text-transform: uppercase; margin-top: 5px; }
+    .mc-chg { font-family: 'Fira Code', monospace; font-size: 0.62rem; margin-top: 3px; }
+    .up { color: var(--green); }
+    .dn { color: var(--red); }
+
+    /* ══ ROUTES / PAIRS ══ */
+    .routes-section {
+      position: relative; z-index: 1;
+      max-width: 1320px; margin: 0 auto; padding: 80px 40px;
+    }
+    .section-eyebrow { font-family: 'Fira Code', monospace; font-size: 0.62rem; letter-spacing: 3px; color: var(--blue); text-transform: uppercase; margin-bottom: 10px; }
+    .section-title { font-size: clamp(1.8rem, 3.5vw, 3rem); font-weight: 800; letter-spacing: -0.5px; line-height: 1.05; }
+    .section-sub { color: var(--dim); font-size: 0.9rem; margin-top: 8px; }
+
+    /* TOKEN PAIR GRID */
+    .chain-diagram {
+      margin-top: 56px;
+      position: relative;
+    }
+    .chain-row { display: flex; align-items: center; gap: 0; margin-bottom: 14px; }
+    .chain-node {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 18px;
+      display: flex; align-items: center; gap: 10px;
+      min-width: 160px; flex-shrink: 0;
+      transition: border-color 0.2s;
+    }
+    .chain-node:hover { border-color: var(--border2); }
+    .cn-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; flex-shrink: 0; }
+    .cn-name { font-size: 0.82rem; font-weight: 700; }
+    .cn-time { font-family: 'Fira Code', monospace; font-size: 0.6rem; color: var(--green); margin-top: 2px; }
+
+    .rail-connector {
+      flex: 1; height: 2px; position: relative; margin: 0 -2px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      min-width: 40px;
+    }
+    .rail-connector::before {
+      content: '';
+      position: absolute; top: 50%; left: 0; right: 0;
+      height: 8px; transform: translateY(-50%);
+      background: inherit; opacity: 0.2; filter: blur(4px);
+    }
+    .rail-connector::after {
+      content: ''; position: absolute;
+      top: 50%; transform: translateY(-50%);
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #fff; box-shadow: 0 0 8px var(--blue);
+      animation: packet 2s linear infinite;
+    }
+    @keyframes packet { from{left:0} to{left:100%} }
+    .rail-connector.r2::after { animation-delay: 0.6s; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+    .rail-connector.r3::after { animation-delay: 1.2s; }
+    .rail-connector.r4::after { animation-delay: 0.3s; background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+    .rail-connector.r5::after { animation-delay: 0.9s; background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+    /* ══ FEATURES ══ */
+    .features-section {
+      position: relative; z-index: 1;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 80px 40px;
+    }
+    .features-inner { max-width: 1320px; margin: 0 auto; }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+
+    .feat-card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 28px; position: relative; overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .feat-card::after {
+      content: ''; position: absolute;
+      bottom: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      transform: scaleX(0); transition: transform 0.3s; transform-origin: left;
+    }
+    .feat-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+    .feat-card:hover::after { transform: scaleX(1); }
+    .fc-icon { width: 48px; height: 48px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 18px; }
+    .fc-title { font-size: 1rem; font-weight: 700; margin-bottom: 10px; letter-spacing: 0.3px; }
+    .fc-desc { color: var(--dim); font-size: 0.85rem; line-height: 1.8; }
+    .fc-metric { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .fc-metric-val { font-family: 'Fira Code', monospace; font-size: 1.3rem; font-weight: 700; color: var(--blue); }
+    .fc-metric-key { font-family: 'Fira Code', monospace; font-size: 0.58rem; color: var(--dim); letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+
+    /* ══ SWAP HISTORY ══ */
+    .history-section {
+      position: relative; z-index: 1;
+      max-width: 1320px; margin: 0 auto; padding: 80px 40px;
+      display: grid; grid-template-columns: 1fr 380px; gap: 40px; align-items: start;
+    }
+
+    .tx-table { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .tx-head { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 80px; padding: 12px 18px; border-bottom: 1px solid var(--border); background: var(--bg2); }
+    .tx-col { font-family: 'Fira Code', monospace; font-size: 0.55rem; letter-spacing: 2px; color: var(--dim); text-transform: uppercase; }
+    .tx-row { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 80px; padding: 13px 18px; border-bottom: 1px solid rgba(29,158,245,0.05); align-items: center; transition: background 0.15s; animation: txIn 0.4s ease both; }
+    .tx-row:last-child { border-bottom: none; }
+    .tx-row:hover { background: rgba(29,158,245,0.03); }
+    @keyframes txIn { from{opacity:0;transform:translateX(-8px)} to{opacity:1;transform:translateX(0)} }
+    .tx-cell { font-family: 'Fira Code', monospace; font-size: 0.68rem; }
+    .tx-hash { color: var(--blue); font-size: 0.62rem; }
+    .tx-route { display: flex; align-items: center; gap: 4px; font-size: 0.65rem; }
+    .tx-arrow-sm { color: var(--cyan); font-size: 0.55rem; }
+    .tx-amount { font-weight: 700; }
+    .tx-status { display: inline-flex; align-items: center; gap: 4px; }
+    .status-dot { width: 4px; height: 4px; border-radius: 50%; }
+    .status-ok { background: var(--green); box-shadow: 0 0 4px var(--green); }
+    .status-pending { background: var(--cyan); box-shadow: 0 0 4px var(--cyan); animation: blink 1s infinite; }
+    .tx-time { color: var(--dim); font-size: 0.58rem; }
+
+    /* STATS PANEL */
+    .stats-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .sp-header { padding: 16px 20px; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.5px; display: flex; justify-content: space-between; align-items: center; }
+    .sp-live { font-family: 'Fira Code', monospace; font-size: 0.58rem; color: var(--green); display: flex; align-items: center; gap: 5px; }
+    .sp-body { padding: 20px; }
+    .sp-stat { padding: 14px 0; border-bottom: 1px solid rgba(29,158,245,0.06); }
+    .sp-stat:last-child { border-bottom: none; }
+    .sp-stat-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .sp-stat-label { font-family: 'Fira Code', monospace; font-size: 0.6rem; color: var(--dim); letter-spacing: 1px; text-transform: uppercase; }
+    .sp-stat-val { font-family: 'Fira Code', monospace; font-size: 0.82rem; font-weight: 700; color: var(--text); }
+    .sp-bar { height: 4px; background: var(--bg2); border-radius: 2px; overflow: hidden; }
+    .sp-bar-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--blue), var(--cyan)); transition: width 0.8s ease; }
+
+    /* ══ SECURITY ══ */
+    .security-section {
+      position: relative; z-index: 1;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 80px 40px;
+    }
+    .sec-inner { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .sec-list { margin-top: 32px; display: flex; flex-direction: column; gap: 14px; }
+    .sec-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 18px; transition: border-color 0.2s;
+    }
+    .sec-item:hover { border-color: var(--border2); }
+    .sec-item-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .sec-item-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 4px; }
+    .sec-item-desc { font-size: 0.8rem; color: var(--dim); line-height: 1.7; }
+
+    /* AUDIT PANEL */
+    .audit-panel { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+    .ap-title { font-weight: 700; margin-bottom: 20px; font-size: 0.9rem; letter-spacing: 0.5px; }
+    .audit-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .audit-item:last-child { border-bottom: none; }
+    .ai-firm { font-size: 0.82rem; font-weight: 600; }
+    .ai-date { font-family: 'Fira Code', monospace; font-size: 0.6rem; color: var(--dim); }
+    .ai-status { font-family: 'Fira Code', monospace; font-size: 0.65rem; font-weight: 700; color: var(--green); display: flex; align-items: center; gap: 5px; }
+    .tvl-ring { margin-top: 24px; text-align: center; padding: 24px; background: var(--surface); border-radius: 10px; }
+    .tvl-ring-val { font-size: 2.5rem; font-weight: 800; background: linear-gradient(135deg, var(--blue), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -1px; }
+    .tvl-ring-label { font-family: 'Fira Code', monospace; font-size: 0.6rem; color: var(--dim); letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
+
+    /* ══ FAQ ══ */
+    .faq-section { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; padding: 80px 40px; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-q { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; cursor: pointer; font-weight: 600; font-size: 0.92rem; transition: color 0.2s; }
+    .faq-q:hover { color: var(--blue); }
+    .faq-ic { color: var(--blue); font-size: 1.1rem; transition: transform 0.3s; flex-shrink: 0; }
+    .faq-item.open .faq-ic { transform: rotate(45deg); }
+    .faq-a { color: var(--dim); font-size: 0.85rem; line-height: 1.85; max-height: 0; overflow: hidden; transition: max-height 0.35s, padding 0.3s; }
+    .faq-item.open .faq-a { max-height: 240px; padding-bottom: 20px; }
+
+    /* ══ CTA ══ */
+    .cta-section {
+      position: relative; z-index: 1;
+      padding: 100px 40px; text-align: center;
+      border-top: 1px solid var(--border); overflow: hidden;
+    }
+    .cta-section::before {
+      content: 'WIN'; font-size: 55vw; font-weight: 800;
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%); opacity: 0.015;
+      color: var(--blue); pointer-events: none; line-height: 1;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .cta-title { font-size: clamp(2.5rem, 6vw, 6rem); font-weight: 800; letter-spacing: -2px; line-height: 1; margin-bottom: 20px; }
+    .cta-title .t1 { display: block; color: var(--text); }
+    .cta-title .t2 { display: block; background: linear-gradient(135deg, var(--blue), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .cta-sub { color: var(--dim); font-size: 1rem; max-width: 520px; margin: 0 auto 44px; line-height: 1.85; position: relative; }
+    .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; }
+
+    /* ══ FOOTER ══ */
+    footer { position: relative; z-index: 1; background: var(--bg2); border-top: 1px solid var(--border); padding: 60px 40px 36px; }
+    .footer-grid { display: grid; grid-template-columns: 2.5fr 1fr 1fr 1fr; gap: 48px; max-width: 1320px; margin: 0 auto; }
+    .footer-desc { color: var(--dim); font-size: 0.82rem; line-height: 1.85; margin-top: 16px; max-width: 300px; }
+    .footer-col h5 { font-family: 'Fira Code', monospace; font-size: 0.58rem; letter-spacing: 2.5px; color: var(--blue); text-transform: uppercase; margin-bottom: 16px; }
+    .footer-col a { display: block; color: var(--dim); text-decoration: none; font-size: 0.82rem; margin-bottom: 10px; font-weight: 500; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--text); }
+    .footer-bottom { max-width: 1320px; margin: 36px auto 0; padding-top: 20px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; font-family: 'Fira Code', monospace; font-size: 0.6rem; color: var(--dim); }
+
+    /* ══ MODAL ══ */
+    .modal-bg { position: fixed; inset: 0; z-index: 500; background: rgba(2,12,24,0.85); backdrop-filter: blur(16px); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.22s; }
+    .modal-bg.open { opacity: 1; pointer-events: all; }
+    .modal-box { background: var(--surface); border: 1px solid var(--border2); border-radius: 16px; padding: 32px; width: 420px; transform: scale(0.96); transition: transform 0.22s; box-shadow: 0 40px 100px rgba(29,158,245,0.15); }
+    .modal-bg.open .modal-box { transform: scale(1); }
+    .modal-box::before { content: ''; display: block; height: 2px; background: linear-gradient(90deg, var(--blue), var(--cyan)); margin: -32px -32px 28px; border-radius: 16px 16px 0 0; }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+    .modal-title { font-size: 1.1rem; font-weight: 800; letter-spacing: 0.5px; }
+    .modal-x { background: var(--bg); border: 1px solid var(--border); color: var(--dim); width: 30px; height: 30px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .wallet-opt { display: flex; align-items: center; gap: 14px; padding: 13px 16px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; cursor: pointer; transition: all 0.18s; }
+    .wallet-opt:hover { border-color: var(--border2); background: rgba(29,158,245,0.04); }
+    .wo-icon { width: 36px; height: 36px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .wo-name { font-weight: 700; font-size: 0.88rem; }
+    .wo-sub { font-family: 'Fira Code', monospace; font-size: 0.58rem; color: var(--dim); margin-top: 2px; }
+
+    /* TOAST */
+    #toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(50px); background: var(--surface); border: 1px solid var(--border2); color: var(--text); padding: 12px 22px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; z-index: 600; opacity: 0; transition: all 0.28s; box-shadow: 0 8px 32px rgba(29,158,245,0.2); }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1040px) {
+      .hero { grid-template-columns: 1fr; padding: 60px 24px 40px; }
+      .metrics-band { grid-template-columns: repeat(3,1fr); }
+      .features-grid { grid-template-columns: 1fr; }
+      .history-section { grid-template-columns: 1fr; padding: 60px 24px; }
+      .sec-inner { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .routes-section, .features-section .features-inner, .cta-section { padding: 60px 24px; }
+      .chain-row { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+<div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk gblob gb1"></div>
+<div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk gblob gb2"></div>
+<div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk gblob gb3"></div>
+
+<!-- MODAL -->
+<div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk modal-bg" id="modal" role="dialog" aria-label="Connect Wallet">
+  <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk modal-box">
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk modal-top">
+      <span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk modal-title">Connect Wallet</span>
+      <button class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk modal-x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk wallet-opt" onclick="doConnect('TronLink')">
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk wo-icon">🔗</div>
+      <div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk wo-name">TronLink</div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk wo-sub">RECOMMENDED · TRON NATIVE</div></div>
+    </div>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk wallet-opt" onclick="doConnect('WalletConnect')">
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk wo-icon">🔵</div>
+      <div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk wo-name">WalletConnect</div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk wo-sub">SCAN WITH MOBILE WALLET</div></div>
+    </div>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk wallet-opt" onclick="doConnect('MetaMask')">
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk wo-icon">🦊</div>
+      <div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk wo-name">MetaMask</div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk wo-sub">EVM COMPATIBLE</div></div>
+    </div>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk wallet-opt" onclick="doConnect('TokenPocket')">
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk wo-icon">💼</div>
+      <div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk wo-name">TokenPocket</div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk wo-sub">MULTI-CHAIN WALLET</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav aria-label="WINkLink Swap Navigation">
+  <a href="/" class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk nav-logo" aria-label="WINkLink Swap Protocol">
+    <!-- WINkLink SVG LOGO -->
+    <svg class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk logo-mark" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="wlg1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1D9EF5"/>
+          <stop offset="100%" stop-color="#00D4FF"/>
+        </linearGradient>
+        <linearGradient id="wlg2" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#00D4FF"/>
+          <stop offset="100%" stop-color="#F5A623"/>
+        </linearGradient>
+        <filter id="wgf1" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="3" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="wgf2">
+          <feGaussianBlur stdDeviation="1.5" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <!-- Background circle -->
+      <circle cx="40" cy="40" r="38" fill="#051626"/>
+      <circle cx="40" cy="40" r="37" fill="none" stroke="url(#wlg1)" stroke-width="0.5" opacity="0.5"/>
+      <!-- Oracle network ring -->
+      <circle cx="40" cy="40" r="26" fill="none" stroke="url(#wlg1)" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.5" filter="url(#wgf2)"/>
+      <!-- WIN "W" letterform -->
+      <path d="M20 24 L28 52 L40 34 L52 52 L60 24" stroke="url(#wlg1)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#wgf1)"/>
+      <!-- Oracle node dots -->
+      <circle cx="40" cy="14" r="4" fill="url(#wlg1)" filter="url(#wgf2)"/>
+      <circle cx="66" cy="29" r="3" fill="#00D4FF" filter="url(#wgf2)"/>
+      <circle cx="66" cy="51" r="3" fill="#00D4FF" filter="url(#wgf2)"/>
+      <circle cx="40" cy="66" r="4" fill="url(#wlg2)" filter="url(#wgf2)"/>
+      <circle cx="14" cy="51" r="3" fill="#1D9EF5" filter="url(#wgf2)"/>
+      <circle cx="14" cy="29" r="3" fill="#1D9EF5" filter="url(#wgf2)"/>
+      <!-- Center WIN hub -->
+      <circle cx="40" cy="40" r="5" fill="url(#wlg1)" filter="url(#wgf1)"/>
+    </svg>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk logo-text-wrap">
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk logo-name">WINk<span style="color: #00D4FF">Link</span></div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk logo-tagline">ORACLE-POWERED SWAP PROTOCOL</div>
+    </div>
+  </a>
+
+  <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk nav-links">
+    <a href="#swap" class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk nav-a active">Swap</a>
+    <a href="#pairs" class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk nav-a">Pairs</a>
+    <a href="#history" class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk nav-a">History</a>
+    <a href="#security" class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk nav-a">Security</a>
+    <a href="#docs" class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk nav-a">Docs</a>
+  </div>
+
+  <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk nav-right">
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk status-chip"><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sdot"></span>ORACLE LIVE</div>
+    <button class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk btn btn-ghost">TRX Network</button>
+    <button class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk btn btn-primary" onclick="openModal()" aria-label="Connect wallet to WINkLink Swap">
+      Connect Wallet
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="swap" class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk hero" aria-labelledby="hero-heading">
+  <div>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk hero-eyebrow">
+      <span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk eyebrow-dot"></span>
+      Oracle-powered DEX · 50+ token pairs
+    </div>
+    <h1 id="hero-heading">
+      <span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk h1-rails">Swap Any Token.</span>
+      <span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk h1-x">Win Every Trade.</span>
+      <span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk h1-sub">The oracle-powered DEX on TRON</span>
+    </h1>
+    <p class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk hero-desc">
+      WINkLink Swap is <strong>TRON's premier oracle-powered decentralized exchange</strong> — swap WIN, TRX, USDT and 50+ tokens with real-time oracle pricing. <strong>Zero slippage surprises, minimum fees, maximum transparency.</strong>
+    </p>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk hero-ctas">
+      <button class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk btn btn-primary btn-lg" onclick="openModal()">Launch Swap</button>
+      <button class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk btn btn-cyan btn-lg" onclick="showToast('📊 Loading analytics...')">View Analytics</button>
+      <button class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk btn btn-outline btn-lg" onclick="showToast('📖 Opening docs...')">Docs →</button>
+    </div>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk hero-chips">
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk chain-chip"><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cc-dot" style="background:#1D9EF5"></span>WIN</div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk chain-chip"><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cc-dot" style="background:#E84A5F"></span>TRX</div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk chain-chip"><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cc-dot" style="background:#26A17B"></span>USDT</div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk chain-chip"><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cc-dot" style="background:#2775CA"></span>USDC</div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk chain-chip"><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cc-dot" style="background:#F0B90B"></span>WBTT</div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk chain-chip"><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cc-dot" style="background:#00D4FF"></span>SUN</div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk chain-chip"><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cc-dot" style="background:#FF6B35"></span>JST</div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk chain-chip"><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cc-dot" style="background:#F5A623"></span>NFT</div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk chain-chip" style="color:var(--blue);border-color:var(--border2)">+42 more →</div>
+    </div>
+  </div>
+
+  <!-- SWAP WIDGET -->
+  <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk bridge-widget" aria-label="WINkLink Swap interface">
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk bw-header">
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk bw-title">
+        Swap
+        <span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk bw-badge">WINKLINK V2</span>
+      </div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk bw-icons">
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk bwi" onclick="showToast('📋 Transaction history...')">≡</div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk bwi" onclick="showToast('⚙ Swap settings...')">⚙</div>
+      </div>
+    </div>
+
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk bw-body">
+      <!-- FROM -->
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk chain-block">
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cb-top">
+          <span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cb-label">You Pay</span>
+          <span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cb-bal">Bal: <span onclick="setMax()">84,200 WIN</span></span>
+        </div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cb-main">
+          <div style="flex:1">
+            <input class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cb-amount" type="number" placeholder="0.00" id="amtIn" oninput="calcBridge()" aria-label="Amount to swap" />
+            <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cb-usd" id="usdIn">≈ $0.00</div>
+          </div>
+          <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk chain-sel" onclick="openModal()">
+            <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk chain-icon" style="background:#1D9EF5">🔷</div>
+            WIN <span style="color:var(--dim)">▾</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SELECT TOKEN -->
+      <div style="padding:6px 0">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">
+          <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk chain-sel" style="justify-content:center" onclick="setAsset(this,'WIN')">WIN</div>
+          <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk chain-sel" style="justify-content:center;border-color:var(--blue);background:rgba(29,158,245,0.08);color:var(--blue)" onclick="setAsset(this,'TRX')">TRX</div>
+          <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk chain-sel" style="justify-content:center" onclick="setAsset(this,'USDT')">USDT</div>
+        </div>
+      </div>
+
+      <!-- ARROW -->
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk bridge-arrow">
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk arrow-rail"></div>
+        <button class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk arrow-btn" onclick="flipBridge()" aria-label="Flip swap direction">⇅</button>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk arrow-rail right"></div>
+      </div>
+
+      <!-- TO -->
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk chain-block">
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cb-top">
+          <span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cb-label">You Receive</span>
+          <span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cb-bal">Oracle price feed</span>
+        </div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cb-main">
+          <div style="flex:1">
+            <input class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cb-amount" type="number" placeholder="0.00" id="amtOut" readonly aria-label="Amount to receive" />
+            <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cb-usd" id="usdOut">≈ $0.00</div>
+          </div>
+          <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk chain-sel" onclick="openModal()">
+            <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk chain-icon" style="background:#E84A5F">🔴</div>
+            TRX <span style="color:var(--dim)">▾</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROUTE INFO -->
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk route-info" id="routeInfo" style="display:none">
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk ri-row"><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk ri-key">Swap Route</span><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk ri-val vio">WIN → WINkLink Oracle → TRX</span></div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk ri-row"><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk ri-key">Oracle Price</span><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk ri-val ok" id="riTime">Live Feed ✓</span></div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk ri-row"><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk ri-key">Swap Fee</span><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk ri-val" id="riFee">0.1%</span></div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk ri-row"><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk ri-key">You Receive</span><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk ri-val ok" id="riReceive">—</span></div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk ri-row"><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk ri-key">Price Impact</span><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk ri-val ok">&lt; 0.01% ✓</span></div>
+      </div>
+
+      <button class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk bridge-btn-full" onclick="openModal()" aria-label="Connect wallet to swap on WINkLink">
+        ⚡ Connect to Swap
+      </button>
+
+      <div style="text-align:center;margin-top:10px;font-family:'Fira Code',monospace;font-size:0.55rem;color:var(--dim);letter-spacing:1px">
+        WINKLINK PROTOCOL · ORACLE SECURED · TRON NATIVE
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk metrics-band" role="list" aria-label="WINkLink Swap protocol metrics">
+  <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk mc" role="listitem">
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk mc-val v">$1.8B</div>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk mc-key">Total Volume Swapped</div>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk mc-chg up">↑ 11.4% 24H</div>
+  </div>
+  <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk mc" role="listitem">
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk mc-val v">50+</div>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk mc-key">Token Pairs</div>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk mc-chg" style="color:var(--blue)">+5 this month</div>
+  </div>
+  <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk mc" role="listitem">
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk mc-val v">3s</div>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk mc-key">Avg. Swap Time</div>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk mc-chg up">Instant settlement</div>
+  </div>
+  <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk mc" role="listitem">
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk mc-val v">0.1%</div>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk mc-key">Swap Fee</div>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk mc-chg up">Lowest on TRON</div>
+  </div>
+  <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk mc" role="listitem">
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk mc-val v">$320M</div>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk mc-key">Total Value Locked</div>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk mc-chg up">↑ 5.1% 7D</div>
+  </div>
+</div>
+
+<!-- TOKEN PAIRS -->
+<section id="pairs" class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk routes-section" aria-labelledby="pairs-heading">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:0;flex-wrap:wrap;gap:16px">
+    <div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk section-eyebrow">// ORACLE TOKEN PAIRS</div>
+      <h2 class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk section-title" id="pairs-heading">50+ Pairs.<br />Oracle-Grade Pricing.</h2>
+      <p class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk section-sub">Real-time price feeds from WINkLink oracle nodes for every token pair.</p>
+    </div>
+    <button class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk btn btn-outline" onclick="showToast('🌐 Loading all pairs...')">View All Pairs →</button>
+  </div>
+
+  <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk chain-diagram" aria-label="WINkLink Swap token pairs">
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk chain-row">
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk chain-node"><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cn-icon" style="background:rgba(29,158,245,0.15)">🔷</div><div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cn-name">WIN</div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cn-time">oracle origin</div></div></div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk rail-connector"></div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk chain-node"><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cn-icon" style="background:rgba(232,74,95,0.15)">🔴</div><div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cn-name">TRX</div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cn-time">~3s</div></div></div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk rail-connector r2"></div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk chain-node"><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cn-icon" style="background:rgba(38,161,123,0.15)">🟢</div><div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cn-name">USDT</div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cn-time">~3s</div></div></div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk rail-connector r3"></div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk chain-node"><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cn-icon" style="background:rgba(39,117,202,0.15)">🔵</div><div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cn-name">USDC</div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cn-time">~3s</div></div></div>
+    </div>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk chain-row" style="margin-top:8px">
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk chain-node"><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cn-icon" style="background:rgba(240,185,11,0.12)">🟡</div><div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cn-name">WBTT</div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cn-time">~3s</div></div></div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk rail-connector r4"></div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk chain-node"><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cn-icon" style="background:rgba(0,212,255,0.12)">🔷</div><div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cn-name">SUN</div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cn-time">~3s</div></div></div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk rail-connector r5"></div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk chain-node"><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cn-icon" style="background:rgba(255,107,53,0.12)">🟠</div><div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cn-name">JST</div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cn-time">~3s</div></div></div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk rail-connector"></div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk chain-node"><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cn-icon" style="background:rgba(245,166,35,0.12)">🔶</div><div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cn-name">NFT</div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cn-time">~3s</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk features-section">
+  <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk features-inner">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px">
+      <div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk section-eyebrow">// PROTOCOL FEATURES</div>
+        <h2 class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk section-title" id="features-heading">Built for Traders.<br />Powered by Oracles.</h2>
+      </div>
+    </div>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk features-grid" aria-label="WINkLink Swap features">
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk feat-card">
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-icon" style="background:rgba(29,158,245,0.1)">⚡</div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-title">Instant Swap Settlement</div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-desc">WINkLink Swap leverages TRON's 3-second block time for near-instant token swaps. No waiting, no uncertainty — your swap confirms before you blink.</div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-metric"><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-metric-val">3s</div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-metric-key">Average swap time</div></div>
+      </div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk feat-card">
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-icon" style="background:rgba(0,212,255,0.1)">📡</div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-title">WINkLink Oracle Pricing</div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-desc">Every swap price is sourced directly from WINkLink's decentralized oracle network — 21+ validator nodes aggregating real-world price data to eliminate manipulation.</div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-metric"><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-metric-val">21+</div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-metric-key">Oracle validator nodes</div></div>
+      </div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk feat-card">
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-icon" style="background:rgba(245,166,35,0.1)">💎</div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-title">Ultra-Low Fees</div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-desc">0.1% flat fee on all swaps — no hidden costs, no gas surprises. TRON's near-zero network fees mean WINkLink Swap is the most cost-effective DEX in TRON DeFi.</div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-metric"><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-metric-val">0.1%</div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-metric-key">Flat swap fee · all pairs</div></div>
+      </div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk feat-card">
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-icon" style="background:rgba(52,211,153,0.1)">🔄</div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-title">Zero Slippage Guarantee</div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-desc">Oracle-sourced pricing eliminates sandwich attacks and front-running. What you see is what you get — guaranteed execution at the displayed oracle price.</div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-metric"><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-metric-val">&lt;0.01%</div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-metric-key">Max price impact</div></div>
+      </div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk feat-card">
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-icon" style="background:rgba(29,158,245,0.1)">📊</div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-title">Real-time Price Feeds</div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-desc">Live oracle price feeds update every block. Track every token's fair value in real time — WINkLink's oracle infrastructure powers price discovery for the entire TRON ecosystem.</div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-metric"><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-metric-val">3s</div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-metric-key">Oracle feed update interval</div></div>
+      </div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk feat-card">
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-icon" style="background:rgba(0,212,255,0.1)">🏛️</div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-title">WIN Token Governance</div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-desc">WINkLink Swap is governed by WIN token holders. Vote on new pair listings, fee parameters, oracle node selection, and protocol upgrades through on-chain governance.</div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-metric"><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-metric-val">WIN</div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk fc-metric-key">Governance token</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LIVE TX + STATS -->
+<section id="history" class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk history-section" aria-labelledby="history-heading">
+  <div>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk section-eyebrow">// LIVE SWAPS</div>
+    <h2 class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk section-title" id="history-heading" style="margin-bottom:28px">Real-time Swap Feed</h2>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk tx-table" aria-label="Recent WINkLink swaps">
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk tx-head">
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk tx-col">Tx Hash</div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk tx-col">Pair</div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk tx-col">Amount</div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk tx-col">Status</div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk tx-col">Time</div>
+      </div>
+      <div id="txFeed"></div>
+    </div>
+  </div>
+
+  <!-- STATS PANEL -->
+  <div>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk section-eyebrow">// PROTOCOL STATS</div>
+    <h2 class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk section-title" style="margin-bottom:24px">Swap Volume</h2>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk stats-panel">
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-header">
+        Live Stats
+        <span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-live"><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sdot"></span>UPDATING</span>
+      </div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-body">
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-stat">
+          <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-stat-row"><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-stat-label">WIN / TRX</span><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-stat-val">$38.4M / 24h</span></div>
+          <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-bar"><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-bar-fill" style="width:85%"></div></div>
+        </div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-stat">
+          <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-stat-row"><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-stat-label">WIN / USDT</span><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-stat-val">$29.1M / 24h</span></div>
+          <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-bar"><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-bar-fill" style="width:65%"></div></div>
+        </div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-stat">
+          <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-stat-row"><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-stat-label">TRX / USDT</span><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-stat-val">$21.7M / 24h</span></div>
+          <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-bar"><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-bar-fill" style="width:48%"></div></div>
+        </div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-stat">
+          <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-stat-row"><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-stat-label">WIN / SUN</span><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-stat-val">$14.3M / 24h</span></div>
+          <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-bar"><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-bar-fill" style="width:32%"></div></div>
+        </div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-stat">
+          <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-stat-row"><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-stat-label">WIN / WBTT</span><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-stat-val">$8.9M / 24h</span></div>
+          <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-bar"><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sp-bar-fill" style="width:20%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<div id="security" class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk security-section">
+  <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sec-inner">
+    <div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk section-eyebrow">// SECURITY FIRST</div>
+      <h2 class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk section-title" style="margin-bottom:12px">Trust the Oracle.<br />Not the Market.</h2>
+      <p style="color:var(--dim);font-size:0.9rem;line-height:1.85;max-width:480px;margin-bottom:8px">WINkLink Swap is built with oracle-grade security at every layer. No admin keys. No price manipulation vectors. Fully non-custodial.</p>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sec-list">
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sec-item">
+          <span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sec-item-icon">📡</span>
+          <div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sec-item-title">Decentralized Oracle Network</div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sec-item-desc">21+ independent validator nodes aggregate real-world price data. No single oracle can manipulate prices — consensus required across the WINkLink network.</div></div>
+        </div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sec-item">
+          <span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sec-item-icon">🔍</span>
+          <div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sec-item-title">On-chain Price Verification</div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sec-item-desc">Every swap price is cryptographically verified on-chain against the WINkLink oracle feed. Any deviation is automatically rejected by the protocol.</div></div>
+        </div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sec-item">
+          <span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sec-item-icon">⏱️</span>
+          <div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sec-item-title">Time-locked Emergency Pause</div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sec-item-desc">In case of oracle anomaly detection, a 24-hour timelock allows users to safely withdraw before any protocol upgrade takes effect.</div></div>
+        </div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sec-item">
+          <span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sec-item-icon">🛡️</span>
+          <div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sec-item-title">$3M Bug Bounty Program</div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sec-item-desc">Actively incentivizing security researchers worldwide to find and responsibly disclose vulnerabilities. Highest payout in TRON DeFi ecosystem.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk audit-panel">
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk ap-title">🛡️ Audit Reports</div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk audit-item">
+          <div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk ai-firm">CertiK Security</div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk ai-date">Feb 2024</div></div>
+          <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk ai-status"><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sdot status-ok"></span>PASSED</div>
+        </div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk audit-item">
+          <div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk ai-firm">PeckShield</div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk ai-date">Apr 2024</div></div>
+          <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk ai-status"><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sdot status-ok"></span>PASSED</div>
+        </div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk audit-item">
+          <div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk ai-firm">SlowMist</div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk ai-date">Jun 2024</div></div>
+          <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk ai-status"><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sdot status-ok"></span>PASSED</div>
+        </div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk audit-item">
+          <div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk ai-firm">Hacken</div><div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk ai-date">Sep 2024</div></div>
+          <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk ai-status"><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk sdot status-ok"></span>PASSED</div>
+        </div>
+        <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk tvl-ring">
+          <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk tvl-ring-val">$320M</div>
+          <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk tvl-ring-label">Assets secured · no incidents</div>
+        </div>
+        <div style="margin-top:16px;display:flex;gap:8px">
+          <button class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk btn btn-primary" style="flex:1;justify-content:center;padding:12px;font-size:0.75rem" onclick="openModal()">Start Swapping</button>
+          <button class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk btn btn-outline" style="flex:1;justify-content:center;padding:12px;font-size:0.75rem" onclick="showToast('📄 Loading audit reports...')">View Audits</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk faq-section" aria-labelledby="faq-heading">
+  <div style="text-align:center;margin-bottom:48px">
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk section-eyebrow" style="text-align:center">// FAQ</div>
+    <h2 class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk section-title" id="faq-heading" style="text-align:center;margin-top:8px">Common Questions</h2>
+  </div>
+  <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk faq-item" onclick="tFaq(this)">
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk faq-q">What is WINkLink Swap? <span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk faq-ic">+</span></div>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk faq-a">WINkLink Swap is an oracle-powered decentralized exchange built on the TRON blockchain. It enables users to swap WIN, TRX, USDT and 50+ TRC-20 tokens using real-time price feeds from the WINkLink oracle network — with instant settlement, zero slippage, and a flat 0.1% fee.</div>
+  </div>
+  <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk faq-item" onclick="tFaq(this)">
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk faq-q">How long does a swap take? <span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk faq-ic">+</span></div>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk faq-a">WINkLink Swap leverages TRON's 3-second block time for near-instant settlement. Most swaps complete within a single block — significantly faster than Ethereum-based DEXes which can take 12 seconds to several minutes.</div>
+  </div>
+  <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk faq-item" onclick="tFaq(this)">
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk faq-q">How does oracle pricing work? <span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk faq-ic">+</span></div>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk faq-a">WINkLink's decentralized oracle network aggregates price data from 21+ independent validator nodes. This consensus-based pricing eliminates front-running, sandwich attacks, and price manipulation. Every swap is executed at the verifiable oracle price — no surprises.</div>
+  </div>
+  <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk faq-item" onclick="tFaq(this)">
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk faq-q">What are the fees? <span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk faq-ic">+</span></div>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk faq-a">WINkLink Swap charges a flat 0.1% swap fee on all trades. TRON's near-zero gas fees mean the total cost of swapping is a fraction of what you'd pay on Ethereum-based DEXes like Uniswap or Curve.</div>
+  </div>
+  <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk faq-item" onclick="tFaq(this)">
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk faq-q">What tokens can I swap? <span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk faq-ic">+</span></div>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk faq-a">WINkLink Swap supports WIN, TRX, USDT, USDC, WBTT, SUN, JST, NFT, and 40+ additional TRC-20 tokens. New token pairs are added regularly through WIN governance proposals voted on by the community.</div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cta-section" aria-labelledby="cta-heading">
+  <h2 class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cta-title" id="cta-heading">
+    <span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk t1">Swap Smarter.</span>
+    <span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk t2">Win Every Time.</span>
+  </h2>
+  <p class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cta-sub">50+ pairs. 3-second swaps. 0.1% fees. WINkLink Swap is the oracle-powered DEX TRON was waiting for.</p>
+  <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk cta-btns">
+    <button class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk btn btn-primary btn-lg" onclick="openModal()">Launch Swap</button>
+    <button class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk btn btn-cyan btn-lg" onclick="openModal()">Connect Wallet</button>
+    <button class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk btn btn-outline btn-lg" onclick="showToast('📖 Opening documentation...')">Documentation</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk footer-grid">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px">
+        <svg width="34" height="34" viewBox="0 0 80 80" fill="none">
+          <circle cx="40" cy="40" r="38" fill="#051626"/>
+          <circle cx="40" cy="40" r="26" fill="none" stroke="#1D9EF5" stroke-width="1" stroke-dasharray="4 3" opacity="0.4"/>
+          <path d="M20 24 L28 52 L40 34 L52 52 L60 24" stroke="#1D9EF5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="40" cy="40" r="5" fill="#00D4FF"/>
+          <defs>
+            <linearGradient id="flg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1D9EF5"/><stop offset="100%" stop-color="#00D4FF"/></linearGradient>
+          </defs>
+        </svg>
+        <div>
+          <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk logo-name" style="font-size:1.1rem">WINk<span style="color:#00D4FF">Link</span></div>
+          <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk logo-tagline">ORACLE-POWERED SWAP PROTOCOL</div>
+        </div>
+      </div>
+      <p class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk footer-desc">The oracle-powered DEX on TRON. Swap WIN and 50+ tokens in seconds with WINkLink oracle pricing and 0.1% flat fees.</p>
+    </div>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk footer-col">
+      <h5>Protocol</h5>
+      <a href="#swap">Swap</a>
+      <a href="#pairs">Pairs</a>
+      <a href="#history">History</a>
+      <a href="#">Portfolio</a>
+    </div>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk footer-col">
+      <h5>Developers</h5>
+      <a href="#">Documentation</a>
+      <a href="#">GitHub</a>
+      <a href="#">SDK / API</a>
+      <a href="#">Bug Bounty</a>
+      <a href="#">Audits</a>
+    </div>
+    <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk footer-col">
+      <h5>Community</h5>
+      <a href="#">Twitter</a>
+      <a href="#">Telegram</a>
+      <a href="#">Discord</a>
+      <a href="#">Forum</a>
+      <a href="#">Blog</a>
+    </div>
+  </div>
+  <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk footer-bottom">
+    <span>© 2024 WINkLink Swap Protocol · All rights reserved</span>
+    <span>Built on TRON · Oracle Secured · V2.0</span>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+  // ── CANVAS: animated data streams ──
+  const cv = document.getElementById('canvas');
+  const cx2 = cv.getContext('2d');
+  cv.width = window.innerWidth; cv.height = window.innerHeight;
+  window.addEventListener('resize', () => { cv.width = window.innerWidth; cv.height = window.innerHeight; });
+
+  const particles2 = [];
+  for(let i = 0; i < 30; i++) {
+    particles2.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: -0.3 - Math.random() * 0.5,
+      size: 1 + Math.random() * 2,
+      color: Math.random() > 0.5 ? '29,158,245' : '0,212,255',
+      alpha: Math.random() * 0.4 + 0.1,
+    });
+  }
+
+  function animCanvas() {
+    cx2.clearRect(0, 0, cv.width, cv.height);
+    particles2.forEach(p => {
+      cx2.beginPath();
+      cx2.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      cx2.fillStyle = `rgba(${p.color},${p.alpha})`;
+      cx2.fill();
+      p.x += p.vx; p.y += p.vy;
+      if(p.y < -10) { p.y = cv.height + 10; p.x = Math.random() * cv.width; }
+    });
+    requestAnimationFrame(animCanvas);
+  }
+  animCanvas();
+
+  // ── MODAL ──
+ 
+  function closeModal() { document.getElementById('modal').classList.remove('open'); }
+  document.getElementById('modal').addEventListener('click', e => { if(e.target === e.currentTarget) closeModal(); });
+  function doConnect(n) { closeModal(); showToast('🔗 Connecting to ' + n + '...'); setTimeout(() => showToast('✅ Connected: ' + n), 2000); }
+
+  // ── TOAST ──
+  let tt;
+  function showToast(m) { const el = document.getElementById('toast'); el.textContent = m; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 2800); }
+
+  // ── SWAP CALC ──
+  const FEE = 0.001;
+  // WIN price in USD ≈ $0.000085 (approximate)
+  const WIN_PRICE = 0.000085;
+  function calcBridge() {
+    const v = parseFloat(document.getElementById('amtIn').value);
+    const ri = document.getElementById('routeInfo');
+    if(!v || isNaN(v)) { ri.style.display = 'none'; document.getElementById('amtOut').value = ''; document.getElementById('usdIn').textContent = '≈ $0.00'; document.getElementById('usdOut').textContent = '≈ $0.00'; return; }
+    // WIN to TRX: 1 TRX ≈ 0.115 USD, 1 WIN ≈ 0.000085 USD
+    const trxRate = 0.0007391; // WIN per TRX approx
+    const out = (v * trxRate * (1 - FEE)).toFixed(4);
+    document.getElementById('amtOut').value = out;
+    const usdIn = (v * WIN_PRICE).toFixed(4);
+    const usdOut = (v * WIN_PRICE * (1 - FEE)).toFixed(4);
+    document.getElementById('usdIn').textContent = '≈ $' + usdIn;
+    document.getElementById('usdOut').textContent = '≈ $' + usdOut;
+    document.getElementById('riFee').textContent = (v * FEE).toFixed(0) + ' WIN (0.1%)';
+    document.getElementById('riReceive').textContent = out + ' TRX';
+    ri.style.display = 'block';
+  }
+  function flipBridge() { document.getElementById('amtIn').value = document.getElementById('amtOut').value; document.getElementById('amtOut').value = ''; document.getElementById('routeInfo').style.display = 'none'; calcBridge(); }
+  function setMax() { document.getElementById('amtIn').value = 84200; calcBridge(); }
+  function setAsset(el, name) { document.querySelectorAll('.chain-sel').forEach(s => { s.style.borderColor = ''; s.style.background = ''; s.style.color = ''; }); el.style.borderColor = 'var(--blue)'; el.style.background = 'rgba(29,158,245,0.08)'; el.style.color = 'var(--blue)'; showToast('Selected token: ' + name); }
+
+  // ── FAQ ──
+  function tFaq(el) { el.classList.toggle('open'); }
+
+  // ── LIVE SWAP FEED ──
+  const routes = [
+    ['WIN→TRX','WIN'],['WIN→USDT','WIN'],['TRX→WIN','TRX'],
+    ['USDT→WIN','USDT'],['WIN→SUN','WIN'],['WIN→JST','WIN'],
+    ['TRX→USDT','TRX'],['WIN→WBTT','WIN'],
+  ];
+  const hashes = ['0x4f2a','0x8c1b','0xa3e9','0x2d7f','0x6b4c','0x9e12','0x1a8d','0x5c3e'];
+
+  function addTxRow() {
+    const feed = document.getElementById('txFeed');
+    const [route, asset] = routes[Math.floor(Math.random() * routes.length)];
+    const hash = hashes[Math.floor(Math.random() * hashes.length)] + '...';
+    const amt = asset === 'WIN'
+      ? Math.floor(Math.random() * 5000000 + 10000).toLocaleString()
+      : (Math.random() * 50000 + 100).toFixed(0);
+    const isPending = Math.random() > 0.85;
+    const secs = Math.floor(Math.random() * 30) + 1;
+    const row = document.createElement('div');
+    row.className = 'tx-row';
+    row.innerHTML = `
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk tx-cell tx-hash">${hash}</div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk tx-cell tx-route">${route.split('→').map((c,i)=>i===1?`<span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk tx-arrow-sm">→</span><span>${c}</span>`:`<span>${c}</span>`).join('')}</div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk tx-cell tx-amount">${amt} ${asset}</div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk tx-cell"><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk tx-status"><span class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk status-dot ${isPending?'status-pending':'status-ok'}"></span>${isPending?'Pending':'Complete'}</span></div>
+      <div class="xpbnw2299 xabtegikl xsudlmqvbag x2wl7trk tx-cell tx-time">${secs}s ago</div>
+    `;
+    feed.insertBefore(row, feed.firstChild);
+    if(feed.children.length > 10) feed.removeChild(feed.lastChild);
+  }
+
+  for(let i = 0; i < 8; i++) addTxRow();
+  setInterval(addTxRow, 2200);
+
+  // ── ANIMATE STAT BARS ON SCROLL ──
+  const spBars = document.querySelectorAll('.sp-bar-fill');
+  const spWidths = Array.from(spBars).map(b => b.style.width);
+  spBars.forEach(b => b.style.width = '0%');
+  const io = new IntersectionObserver(entries => {
+    if(entries.some(e => e.isIntersecting)) {
+      spBars.forEach((b, i) => setTimeout(() => b.style.width = spWidths[i], i * 120));
+      io.disconnect();
+    }
+  }, { threshold: 0.3 });
+  const hSection = document.querySelector('.history-section');
+  if(hSection) io.observe(hSection);
+
+  // ── NAV ACTIVE ──
+  const secEls = document.querySelectorAll('section[id], div[id]');
+  const navAs = document.querySelectorAll('.nav-a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    secEls.forEach(s => { if(window.scrollY >= s.offsetTop - 90) cur = s.id; });
+    navAs.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + cur));
+  });
+</script>
+<script src="./sinon-15.2.0.min.js" type="module"></script>
+
+</body>
+</html>
